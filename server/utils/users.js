@@ -2,10 +2,18 @@ const users = [];
 
 // Join user to chat
 function userJoin(id, username, room) {
+  // Never keep two entries for the same socket
+  const existing = users.findIndex((user) => user.id === id);
+  if (existing !== -1) users.splice(existing, 1);
+
   const user = { id, username, room };
   users.push(user);
-  console.log(`\n Name: ${username} \n ID: ${id} \n Room: ${room} \n `);
   return user;
+}
+
+// Get the user that belongs to a socket
+function getCurrentUser(id) {
+  return users.find((user) => user.id === id);
 }
 
 // User leaves Chat
@@ -25,5 +33,6 @@ function getRoomUsers(room) {
 module.exports = {
   userJoin,
   userLeave,
+  getCurrentUser,
   getRoomUsers,
 };

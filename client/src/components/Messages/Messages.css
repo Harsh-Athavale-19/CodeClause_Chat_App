@@ -1,95 +1,132 @@
-@import url("../../assets/colors.css");
-
 .chat_section {
-  max-height: 92.1vh;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   background-color: white;
 }
+
 .chat-messages {
-  padding: 30px;
-  height: 100%;
-  overflow-y: scroll;
+  flex: 1;
+  min-height: 0;
 }
 
-.chat-messages .message {
-  width: 50%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 5px;
+/* The scrollable element created by react-scroll-to-bottom */
+.chat-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem clamp(0.75rem, 3vw, 2rem);
+  overscroll-behavior: contain;
 }
 
-.chat-messages .message .meta {
-  font-size: 15px;
+.message {
+  max-width: min(75%, 560px);
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message .meta {
+  font-size: 0.85rem;
   font-weight: bold;
   color: var(--blue-color);
-  opacity: 0.7;
-  margin-bottom: 7px;
+  opacity: 0.8;
+  margin-bottom: 0.3rem;
 }
 
-.chat-messages .message .meta span {
+.message .meta span {
   margin-left: 1em;
+  font-weight: 500;
   color: var(--meta-data-color);
 }
 
+.message.you {
+  align-self: flex-end;
+  background-color: var(--you-message);
+}
+.message.other {
+  align-self: flex-start;
+  background-color: var(--other-message);
+}
+.message.bot {
+  align-self: stretch;
+  max-width: 100%;
+  background-color: var(--bot-message);
+}
+
+/* Message bar */
 .msg-field-container {
-  width: auto;
-  margin-left: -12px;
+  flex-shrink: 0;
+  margin: 0;
   background-color: var(--blue-color);
-  padding: 1em;
+  padding: 0.75rem clamp(0.75rem, 3vw, 1.5rem);
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.msg_field {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
 }
 
 .msg_field input {
-  width: 100%;
-  padding: 0 5px;
-  height: 40px;
-  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 1.1rem;
+  font-size: 16px; /* prevents iOS zoom on focus */
   border-radius: 50px;
   border: none;
   outline: none;
-  text-indent: 1em;
-  margin: 0 5px;
 }
+
+.msg_field input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+
 #send_btn {
-  width: 7em;
-  border: 1px solid;
+  flex-shrink: 0;
+  min-width: 6em;
+  height: 44px;
+  border: 1px solid transparent;
   background: var(--tertiary-color);
   border-radius: 50px;
   color: white;
   font-weight: 700;
   cursor: pointer;
-  font-size: 18px;
-  outline: none;
-  padding: 6px 2px;
-}
-
-#send_btn:hover {
-  border-color: var(--tertiary-color);
+  font-size: 1.1rem;
+  padding: 0 1rem;
   transition: 0.5s;
 }
 
-@media only screen and (max-width: 760px) {
-  .msg-field-container {
-    width: 70%;
-  }
+#send_btn:hover,
+#send_btn:focus-visible {
+  border-color: white;
 }
 
-@media only screen and (min-width: 500px) {
-  .msg-field-container {
-    width: 102%;
-  }
-}
-
-#you {
-  background-color: var(--you-message);
-  margin-left: 50%;
-}
-#bot {
-  background-color: var(--bot-message);
-  width: 100%;
-}
-#other {
-  background-color: var(--other-message);
-}
-
-*::-webkit-scrollbar {
+.send_icon {
   display: none;
+}
+
+@media (max-width: 575.98px) {
+  .message {
+    max-width: 88%;
+  }
+  #send_btn {
+    min-width: 0;
+    width: 44px;
+    padding: 0;
+  }
+  .send_text {
+    display: none;
+  }
+  .send_icon {
+    display: inline;
+  }
 }

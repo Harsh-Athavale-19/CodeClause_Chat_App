@@ -1,18 +1,82 @@
-@import url("../../assets/colors.css");
+.top_nav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--blue-color);
+  color: white;
+  padding: 0.6rem clamp(0.75rem, 3vw, 1.5rem);
+  padding-top: calc(0.6rem + env(safe-area-inset-top));
+}
+
+.nav_left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Room name is shown in the navbar only where the sidebar is hidden */
+.nav_room {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.menu_btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
 
 .logout_btn {
-  width: 7em;
-  border: 1px solid;
+  min-width: 6em;
+  border: 1px solid transparent;
   background: var(--tertiary-color);
   border-radius: 25px;
   color: white;
   font-weight: 700;
   cursor: pointer;
-  font-size: 18px;
-  outline: none;
-  padding: 6px 2px;
-}
-.logout_btn:hover {
-  border-color: var(--tertiary-color);
+  font-size: 1rem;
+  padding: 6px 14px;
   transition: 0.5s;
+}
+
+.logout_btn:hover,
+.logout_btn:focus-visible {
+  border-color: white;
+}
+
+@media (max-width: 767.98px) {
+  .menu_btn,
+  .nav_room {
+    display: block;
+  }
+  .brand {
+    font-size: 1.05rem;
+  }
+  .logout_btn {
+    min-width: 0;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
 }

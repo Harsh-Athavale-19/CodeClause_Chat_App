@@ -1,11 +1,14 @@
-const moment = require("moment");
+const crypto = require("crypto");
 
-const formatMessage = (username, text) => {
+// Timestamps are sent as epoch milliseconds so every client can format
+// them in its own timezone (the server may run in UTC).
+const formatMessage = (username, text, type = "user") => {
   return {
-    id: Date.now(),
+    id: crypto.randomUUID(),
     author: username,
     message: text,
-    time: moment().format("h:mm a"),
+    timestamp: Date.now(),
+    type, // "user" | "bot"
   };
 };
 

@@ -11,9 +11,24 @@ The React Chat App is created as part of the Internship Task 1 for CodeClause. I
 
 ## Tech Stack
 
-**Client:** React, Bootstrap 5
+**Client:** React, Vite, plain responsive CSS (mobile, tablet, desktop)
 
 **Server:** Express, Socket.io
+
+## Running locally
+
+```bash
+# server (http://localhost:3011)
+cd server && npm install && npm run dev
+
+# client (http://localhost:5173)
+cd client && npm install
+cp .env.example .env      # then set VITE_SERVER_URL=http://localhost:3011
+npm run dev
+```
+
+Server environment variables: `PORT` and `CLIENT_ORIGIN` (comma separated list of allowed client URLs;
+localhost is allowed by default).
 
 ## Screenshots
 

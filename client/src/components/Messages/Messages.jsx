@@ -1,100 +1,99 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import moment from "moment/moment";
 import ScrollToBottom from "react-scroll-to-bottom";
 import "./Messages.css";
 
-// eslint-disable-next-line react/prop-types
-const Messages = ({ socket, username, room }) => {
+const formatTime = (timestamp) =>
+  new Date(timestamp).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+const makeId = () =>
+  typeof crypto !== "undefined" && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+const Messages = ({ socket, username }) => {
   const [messageList, setMessageList] = useState([]);
   const [currentMessage, setCurrentMessage] = useState("");
 
-  const sendMessage = async () => {
-    if (currentMessage !== "") {
-      const messageData = {
-        id: Date.now(),
-        room: room,
-        author: username,
-        message: currentMessage,
-        time: moment().format("h:mm a"),
-      };
-      await socket.emit("send_message", messageData);
-      setMessageList((list) => [...list, messageData]);
-      setCurrentMessage("");
-    }
+  const sendMessage = (e) => {
+    e.preventDefault();
+    const text = currentMessage.trim();
+    if (!text) return;
+
+    // The server decides the author and room; we only send the text.
+    socket.emit("send_message", { message: text });
+    setMessageList((list) => [
+      ...list,
+      { id: makeId(), author: username, message: text, timestamp: Date.now(), type: "user" },
+    ]);
+    setCurrentMessage("");
   };
 
   useEffect(() => {
-    socket.on("receive_message", (data) => {
-      //   console.log(data);
-      setMessageList((list) => [...list, data]);
-    });
+    const addMessage = (data) => setMessageList((list) => [...list, data]);
 
-    socket.on("notification", (data) => {
-      console.log(data);
-      setMessageList((list) => [...list, data]);
-    });
+    socket.on("receive_message", addMessage);
+    socket.on("notification", addMessage);
+    return () => {
+      socket.off("receive_message", addMessage);
+      socket.off("notification", addMessage);
+    };
   }, [socket]);
 
-  const getIdClass = (name) => {
-    if (name === username) {
-      return "you";
-    } else {
-      if (name === "BOT") {
-        return "bot";
-      } else {
-        return "other";
-      }
-    }
+  const getKind = (m) => {
+    if (m.type === "bot") return "bot";
+    return m.author === username ? "you" : "other";
   };
 
   return (
-    <>
-      <div className="col-auto col-sm-9 col-md-9 col-lg-10 d-flex flex-column justify-content-between chat_section">
-        <ScrollToBottom className="chat-messages d-flex flex-column" mode="bottom">
-          {messageList.map((messageContent) => (
-            <div
-              key={messageContent.id}
-              className="message"
-              // id={username === messageContent.author ? "you" : "other"}
-              id={getIdClass(messageContent.author)}
-            >
+    <section className="chat_section">
+      <ScrollToBottom
+        className="chat-messages"
+        scrollViewClassName="chat-scroll"
+        mode="bottom"
+      >
+        {messageList.map((m) => {
+          const kind = getKind(m);
+          return (
+            <div key={m.id} className={`message ${kind}`}>
               <p className="meta">
-                {username === messageContent.author ? "You" : messageContent.author}
-                <span>{messageContent.time}</span>
+                {kind === "you" ? "You" : m.author}
+                <span>{formatTime(m.timestamp)}</span>
               </p>
-              <p className="text">{messageContent.message}</p>
+              <p className="text">{m.message}</p>
             </div>
-          ))}
-        </ScrollToBottom>
-        {/* Send Message */}
-        <div className="msg-field-container">
-          <div className="msg_field d-flex ">
-            <input
-              type="text"
-              placeholder="Enter Message..."
-              value={currentMessage}
-              onChange={(event) => {
-                setCurrentMessage(event.target.value);
-              }}
-              onKeyPress={(event) => {
-                event.key === "Enter" && sendMessage();
-              }}
-            />
-            <button id="send_btn" onClick={sendMessage}>
-              Send
-            </button>
-          </div>
+          );
+        })}
+      </ScrollToBottom>
+
+      {/* Send Message */}
+      <form className="msg-field-container" onSubmit={sendMessage}>
+        <div className="msg_field">
+          <label htmlFor="message_input" className="sr_only">
+            Message
+          </label>
+          <input
+            id="message_input"
+            type="text"
+            placeholder="Enter Message..."
+            autoComplete="off"
+            maxLength={1000}
+            value={currentMessage}
+            onChange={(event) => setCurrentMessage(event.target.value)}
+          />
+          <button id="send_btn" type="submit" aria-label="Send message">
+            <span className="send_text">Send</span>
+            <i className="fas fa-paper-plane send_icon" aria-hidden="true"></i>
+          </button>
         </div>
-      </div>
-    </>
+      </form>
+    </section>
   );
 };
 
 export default Messages;
 
 Messages.propTypes = {
-  socket: PropTypes.object,
-  username: PropTypes.string,
-  room: PropTypes.string,
+  socket: PropTypes.object.isRequired,
+  username: PropTypes.string.isRequired,
 };

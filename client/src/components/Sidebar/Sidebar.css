@@ -1,21 +1,96 @@
-@import url("../../assets/colors.css");
-
 .side_bar {
-  z-index: 1;
-  min-height: 92.1vh;
+  flex: 0 0 260px;
+  width: 260px;
+  overflow-y: auto;
+  padding: 1rem 0;
+  color: white;
   background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
 }
 
-.chat_details h2 {
-  font-size: 20px;
-  background: rgba(0, 0, 0, 0.1);
-  padding: 10px;
-  margin-bottom: 20px;
+.side_bar h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 1rem 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.users h4 {
-  font-size: 20px;
+.detail_value {
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 1rem;
+  font-size: 1.05rem;
   background: rgba(0, 0, 0, 0.1);
-  padding: 10px;
-  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.users {
+  margin-top: 1.5rem;
+}
+
+.users ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.users li {
+  padding: 0.35rem 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.users li::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--green, #70e000);
+}
+
+.sidebar_backdrop {
+  display: none;
+}
+
+/* Tablet: slimmer sidebar */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .side_bar {
+    flex-basis: 210px;
+    width: 210px;
+  }
+}
+
+/* Mobile: sidebar becomes a slide-in drawer */
+@media (max-width: 767.98px) {
+  .side_bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    width: min(280px, 82vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+  }
+  .side_bar.open {
+    transform: none;
+    visibility: visible;
+  }
+  .sidebar_backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side_bar {
+    transition: none;
+  }
 }

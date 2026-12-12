@@ -1,0 +1,25 @@
+/* Full-height app shell. 100dvh keeps the input bar visible above
+   the mobile browser toolbar / on-screen keyboard. */
+.chat_app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  overflow: hidden;
+}
+
+.chat_body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.connection_banner {
+  background: #fff3cd;
+  color: #664d03;
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+}
