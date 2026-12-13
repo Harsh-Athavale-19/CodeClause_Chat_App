@@ -33,7 +33,8 @@ localhost is allowed by default).
 ## Screenshots
 
 #### Login Page
-![Login Page](https://github.com/Harsh-Athavale-19/CodeClause_Chat_App/assets/73172570/f4e3bd46-fd57-43cf-a6a3-18928e8bf1d7)
+<img width="1919" height="1077" alt="image" src="https://github.com/user-attachments/assets/8ee02d8a-207c-4933-ace3-135d07eabccc" />
+
 
 #### Chats Page 1
 ![Chats Page 1](https://github.com/Harsh-Athavale-19/CodeClause_Chat_App/assets/73172570/87c3dc9c-8704-4ae9-bfd2-84f347e05d33)
